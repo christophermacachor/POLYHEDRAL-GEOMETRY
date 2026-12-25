@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Polyhedral Earth | Structural Geometry, Solar Reception & Cross-Scale Invariance — Christopher Macachor</title>
+<title>Polyhedral Earth v2.0 | Structural Geometry, Solar Incidence & Geodetic Correspondence — Christopher Macachor</title>
 <meta name="author" content="Christopher Macachor">
-<meta name="description" content="An interactive Macachor Scalar Research model examining polyhedral geometry, idealized solar reception, Arctic daylight, geodetic deformation, and cross-scale structural comparison.">
+<meta name="description" content="A territory-first analytical model comparing polyhedral geometry, idealized solar incidence, astronomical daylight, geodetic deformation, and cross-scale structural relationships. Geometric models are representations, not claims that Earth is a regular polyhedron.">
 <meta name="orcid" content="https://orcid.org/0009-0008-0100-2856">
 <meta name="citation_author" content="Christopher Macachor">
 <meta name="citation_author_orcid" content="https://orcid.org/0009-0008-0100-2856">
 <meta name="citation_author_institution" content="Macachor Scalar Research">
 <meta name="citation_title" content="Polyhedral Earth: Structural Geometry, Solar Reception, and Cross-Scale Invariance">
-<meta name="citation_publication_date" content="2026/12/12">
+<meta name="citation_keywords" content="polyhedral geometry, geodesy, solar incidence, astronomical daylight, structural correspondence">
+<meta name="license" content="https://creativecommons.org/licenses/by/4.0/">
 <link rel="canonical" href="https://earth.macachor.org/">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@type":"ScholarlyArticle",
-  "name":"Polyhedral Earth: Structural Geometry, Solar Reception, and Cross-Scale Invariance",
+  "name":"Polyhedral Earth: Structural Geometry, Solar Incidence, and Geodetic Correspondence",
   "author":{
     "@type":"Person",
     "name":"Christopher Macachor",
@@ -30,9 +31,11 @@
   },
   "publisher":{"@type":"Organization","name":"Macachor Scalar Research"},
   "url":"https://earth.macachor.org/",
-  "datePublished":"2026-12-12",
+  "dateModified":"2026-12-24",
+  "license":"https://creativecommons.org/licenses/by/4.0/",
+  "isPartOf":{"@type":"CreativeWork","name":"The Macachor Corpus of Structural Territory","url":"https://doi.org/10.5281/zenodo.24854889"},
   "inLanguage":"en",
-  "description":"Research framework and interactive model for polyhedral geometry, idealized solar reception, Arctic daylight, geodetic deformation, and cross-scale structural comparison. DOI not yet assigned."
+  "description":"Unpublished v2.0 revision of an analytical framework and interactive model for polyhedral geometry, idealized solar incidence, astronomical daylight, and geodetic deformation. Polyhedral meshes are cartographic representations; they do not establish a physically regular polyhedral Earth."
 }
 </script>
 <script src="https://cdn.tailwindcss.com"></script>
@@ -45,7 +48,7 @@ body{margin:0;background:#050b16;color:#e5edf7;font:14px ui-monospace,monospace}
 input,select{accent-color:#38bdf8;background:#101d30;border:1px solid #40536b;border-radius:6px;padding:6px;color:#e5edf7;width:100%}
 label{display:block;color:#9fb1c8;font-size:11px;margin:10px 0 4px}
 .muted{color:#9aabc0}.cyan{color:#67d7ff}.amber{color:#ffd166}.green{color:#70e0b2}.red{color:#ff8b8b}
-button{border:1px solid #40536b;border-radius:7px;padding:7px 10px;background:#14243a;color:#dbeafe}
+button{border:1px solid #40536b;border-radius:7px;padding:7px 10px;background:#14243a;color:#dbeafe;cursor:pointer}
 button.active{border-color:#67d7ff;background:#12334a}
 #view{position:fixed;inset:0;z-index:0}
 #ui{position:relative;z-index:2;pointer-events:none;padding:14px;display:grid;grid-template-columns:minmax(280px,360px) 1fr minmax(270px,340px);gap:12px;min-height:100vh}
@@ -54,6 +57,8 @@ button.active{border-color:#67d7ff;background:#12334a}
 .small{font-size:11px;line-height:1.55}.formula{background:#07111f;border:1px solid #30445d;border-radius:8px;padding:10px;text-align:center;margin:8px 0;overflow-wrap:anywhere}
 #center{align-self:end;justify-self:center;max-width:650px;margin-bottom:10px;text-align:center}
 a{color:#67d7ff;text-decoration:underline}
+details.ref{background:#0b1627;border:1px solid #2b3e56;border-radius:8px;padding:8px 10px;margin-top:8px}
+details.ref summary{cursor:pointer;font-weight:700;color:#67d7ff}
 @media(max-width:950px){#ui{grid-template-columns:1fr 1fr}#right{grid-column:2}#left{grid-column:1}#center{grid-column:1/3;grid-row:2}.scroll{max-height:48vh}}
 @media(max-width:620px){#ui{display:flex;flex-direction:column}#left,#right{max-height:42vh}#center{order:3}}
 </style>
@@ -63,14 +68,16 @@ a{color:#67d7ff;text-decoration:underline}
 <div id="ui">
 <section id="left" class="panel scroll">
 <h1 class="text-lg font-bold cyan">POLYHEDRAL EARTH</h1>
-<p class="muted small">Structural geometry · solar reception · cross-scale comparison</p>
-<p class="small mt-2">Christopher Macachor · Macachor Scalar Research</p>
+<p class="muted small">Structural geometry · solar incidence · geodetic correspondence</p>
+<p class="small mt-2">Christopher Macachor · Macachor Scalar Research · v2.0 revision draft</p>
 <div class="small"><a href="https://orcid.org/0009-0008-0100-2856">ORCID 0009-0008-0100-2856</a></div>
 <div class="flex gap-2 my-3"><button id="planetBtn" class="active">Planetary geometry</button><button id="bodyBtn">Embodied analogy</button></div>
 <h2 class="font-bold amber mt-3">Polyhedron family</h2>
 <label for="shape">Select geometry</label>
 <select id="shape">
 <option value="icosa">Icosahedron · 20 polygonal faces</option>
+<option value="geo1">Geodesic Icosa (detail 1) · subdivided shell</option>
+<option value="geo2">Geodesic Icosa (detail 2) · finer shell</option>
 <option value="dodeca">Dodecahedron · 12 polygonal faces</option>
 <option value="octa">Octahedron · 8 polygonal faces</option>
 <option value="cube">Cube · 6 polygonal faces</option>
@@ -84,10 +91,10 @@ a{color:#67d7ff;text-decoration:underline}
 <input id="latitude" type="range" min="50" max="90" value="70">
 <label for="distance">Earth–Sun distance (AU): <span id="distText" class="cyan">1.000</span></label>
 <input id="distance" type="range" min=".983" max="1.017" step=".001" value="1">
-<label for="faceScale">Face-area scale factor: <span id="areaText" class="cyan">1.00</span></label>
+<label for="faceScale">Face-area multiplier: <span id="areaText" class="cyan">1.00</span></label>
 <input id="faceScale" type="range" min=".25" max="2" step=".05" value="1">
 <div class="formula"><span class="cyan">Pᵢ = S₀ (1 AU/r)² Aᵢ max(0, nᵢ · ŝ)</span></div>
-<p class="small muted">Idealized direct-beam projection. The calculation uses the polygonal face area in model units and its transformed normal in the same world coordinate frame as the solar direction. Because no physical face-area scale is defined, the resulting power display is a normalized model value, not measured planetary power in watts.</p>
+<p class="small muted">The selected face is the most sun-facing face of the freely oriented model; it is not assigned to a real geographic region. Idealized direct-beam projection. The model uses outward-facing polygon normals and a single world coordinate frame: Y is the model north axis and XZ is its equatorial plane. Hour angle changes the solar direction about Y; declination sets its component relative to the equatorial plane. The face-area control is an area multiplier, not a linear length scale. Since model face areas have no calibrated physical area, the displayed power is in normalized model units, not measured planetary watts.</p>
 <div class="metric"><span class="muted">Selected face</span><div id="faceName" class="text-lg cyan">—</div></div>
 <div class="metric"><span class="muted">Incidence cosine</span><div id="dot" class="text-xl cyan">—</div></div>
 <div class="metric"><span class="muted">Direct-beam irradiance on face</span><div id="irr" class="text-xl amber">—</div></div>
@@ -97,20 +104,20 @@ a{color:#67d7ff;text-decoration:underline}
 
 <div id="center" class="panel p-3 small">
 <div class="font-bold cyan">GEOMETRY IS THE COMPARISON DOMAIN</div>
-<div class="muted">Polygonal faces, edges, vertices, face normals, adjacency, and scale-dependent measurements are distinct from the rendering triangles used to display a solid. Rotate with pointer; zoom with wheel.</div>
+<div class="muted">Physical territory is distinct from its geometric representation. Polygonal faces, edges, vertices, outward normals, and scale-dependent measurements are analytical properties of the selected model. Rendering triangles are not automatically equivalent to original polygonal faces. Rotate with pointer; zoom with wheel.</div>
 <div id="status" class="mt-2 amber">Planetary geometry · June solstice</div>
 <div class="muted mt-2">Territory is reality. Cartography is representation. Correspondence is the test.</div>
 </div>
 
 <section id="right" class="panel scroll">
 <h2 class="font-bold green">Arctic summer-solstice test</h2>
-<p class="small muted">Idealized daylight duration is calculated from geographic latitude and solar declination, independently of the freely rotating polyhedron.</p>
+<p class="small muted">Idealized astronomical daylight is calculated from geographic latitude and solar declination, independently of the polyhedron. The latitude control is restricted to 50°–90° N; this is a Northern Hemisphere test, not a global daylight model.</p>
 <div class="formula"><span class="green">H₀ = arccos(−tan φ tan δ)</span><br><span class="small muted">If the argument is ≤ −1: continuous daylight. If ≥ +1: polar night.</span></div>
 <div class="metric"><span class="muted">Daylight duration</span><div id="daylight" class="text-xl green">—</div></div>
 <div class="metric"><span class="muted">Midnight Sun condition</span><div id="polar" class="text-lg amber">—</div></div>
 <p class="small muted">Idealized astronomical calculation; excludes atmospheric refraction, solar-disk size, and local horizon effects.</p>
 <h3 class="font-bold mt-4">July mean temperature examples</h3>
-<p class="small muted">Prototype values retained for review. They are not publication-verified climatological observations; station identifiers, normal periods, and authoritative source tables must be added before evidentiary use.</p>
+<p class="small muted">Unverified prototype entries retained only as placeholders. They are not evidence and must not be used in analysis or publication until station identifiers, coordinates, normal periods, definitions, and authoritative source tables are supplied.</p>
 <div class="small overflow-x-auto">
 <table class="w-full text-left"><thead><tr class="text-cyan"><th>Station</th><th>Region</th><th>July mean</th></tr></thead><tbody>
 <tr><td>Nome</td><td>Alaska</td><td>11.2°C*</td></tr>
@@ -121,7 +128,7 @@ a{color:#67d7ff;text-decoration:underline}
 <tr><td>Prince Albert</td><td>Canada</td><td>18.0°C*</td></tr>
 </tbody></table>
 </div>
-<p class="small muted mt-2">*Unverified prototype entries. Temperature also depends on maritime influence, cloud, snow and ice, elevation, circulation, and land properties. Continuous daylight alone does not determine local mean temperature.</p>
+<p class="small muted mt-2">*Unverified placeholders; excluded from evidentiary conclusions. Temperature also depends on maritime influence, cloud, snow and ice, elevation, circulation, and land properties. Continuous daylight alone does not determine local mean temperature.</p>
 <hr class="my-3 border-slate-700">
 <h2 class="font-bold green">Geodetic correspondence: deforming Earth</h2>
 <p class="small">NASA's 1993 study <i>The Earth Viewed as a Deforming Polyhedron: Method and Results</i> describes a GPS network whose station positions define the vertices of an evolving polyhedron. Repeated GPS observations permit changes in the network geometry to be examined in relation to terrestrial deformation.</p>
@@ -129,20 +136,37 @@ a{color:#67d7ff;text-decoration:underline}
 <p class="small muted mt-2">This is a geodetic representation constructed from measured station positions. It does not establish that Earth is physically a regular polyhedron.</p>
 <h3 class="font-bold mt-4">Evidence boundary</h3>
 <p class="small">Observed inputs: station coordinates, solar declination, Earth–Sun distance, and sourced meteorological records.</p>
-<p class="small">Derived quantities: daylight duration, polygonal face area, face-normal incidence, and idealized projected power.</p>
-<p class="small">Representations: polyhedral meshes and GPS-defined station networks.</p>
-<p class="small red">Not established: a physically regular polyhedral Earth, or a causal relationship between the selected model face and regional temperature.</p>
+<p class="small">Derived quantities: idealized daylight duration, polygonal face area, outward-normal incidence, and normalized projected model power.</p>
+<p class="small">Representations: polyhedral meshes, geodesic subdivisions, and GPS-defined station networks.</p>
+<p class="small red">Not established: a physically regular polyhedral Earth; a geographic mapping between arbitrary model faces and terrestrial regions; planetary-scale equivalence from closed habitats; or a causal relationship between model-face incidence and regional temperature.</p>
 <hr class="my-3 border-slate-700">
-<h2 class="font-bold green">Embodied-scale comparison</h2>
-<p class="small muted">A geometric analogy for distributed biological interfaces. It does not assert that neural anatomy is literally a polyhedron.</p>
-<div class="metric"><span class="muted">Comparison variables</span><div class="small">Interface orientation · area · signal direction · normalized signal intensity</div></div>
-<label for="signal">Normalized signal intensity: <span id="signalText" class="green">50%</span></label>
-<input id="signal" type="range" min="0" max="100" value="50">
-<div class="formula"><span class="green">Lᵢ = I · Aᵢ · max(0, nᵢ · ŝ)</span></div>
-<p class="small muted">Conceptual geometric projection only; not a validated physiological equation or a measurement of vagal or enteric signal load.</p>
+<h2 class="font-bold green">Structural &amp; habitat analogs</h2>
+<p class="small muted">Tagged as <code>closed_habitat_analog</code> and <code>structural_cartography</code> (non-promoted to planetary proof).</p>
+<details class="ref" open>
+<summary>Nemo's Garden (Submerged Biospheres)</summary>
+<ul class="small mt-2 space-y-1 list-disc pl-4">
+<li><a href="https://www.youtube.com/watch?v=aevbf3IiCE4">Biosphere Farm 25 Feet Under The Sea</a> (Wisdom Land)</li>
+<li><a href="https://www.youtube.com/watch?v=5BJvwq9wq1M">The underwater sea farm that's like a space station</a> (New Scientist)</li>
+<li><a href="https://www.youtube.com/watch?v=2uZV_vXRYUg">Nemo's Garden - Noli (IT) Pilot - 2025</a> (OceanReefGroup)</li>
+<li><a href="https://www.youtube.com/watch?v=6kpWHtle8EI">Colonize The Ocean : Nemo's Garden</a></li>
+<li><a href="https://www.youtube.com/watch?v=o1wV_vAmhx0">You can dive into the world's first underwater Garden</a> (Mavigadget Originals)</li>
+<li><a href="https://www.nemosgarden.com/">nemosgarden.com</a></li>
+</ul>
+</details>
+<details class="ref" open>
+<summary>Buckminster Fuller (Geodesic Domes)</summary>
+<ul class="small mt-2 space-y-1 list-disc pl-4">
+<li><a href="https://www.youtube.com/watch?v=VpjcfwB8-Nk">The Rise &amp; Fall of Dome Houses</a> (This House)</li>
+<li><a href="https://www.youtube.com/watch?v=MmpbgPgLzhs">Buckminster Fuller &amp; Geodesic Dome</a></li>
+<li><a href="https://www.youtube.com/watch?v=IIaznEc4GnY">CBS Good Morning America Dome Feature</a></li>
+<li><a href="https://www.youtube.com/watch?v=DMGdekhPDU4">Geodesic Radome Explanation</a></li>
+<li><a href="https://www.youtube.com/watch?v=-xEvSlv_LTE">Geodesic Domes Are Buckminster Fuller's Genius Brought to Life</a></li>
+<li><a href="https://www.bfi.org/about-fuller/geodesic-domes/">BFI Geodesic Domes</a></li>
+</ul>
+</details>
 <hr class="my-3 border-slate-700">
 <h2 class="font-bold cyan">Research identity</h2>
-<p class="small">Christopher Macachor<br>Macachor Scalar Research<br><a href="https://orcid.org/0009-0008-0100-2856">ORCID: 0009-0008-0100-2856</a><br><a href="https://websiteportal.macachor.org/">websiteportal.macachor.org</a><br><a href="mailto:info@macachor.org">info@macachor.org</a></p>
+<p class="small">Christopher Macachor<br>Macachor Scalar Research<br>Revision: v2.0 draft · 2026-12-24<br>License: CC BY 4.0<br><a href="https://orcid.org/0009-0008-0100-2856">ORCID: 0009-0008-0100-2856</a><br><a href="https://websiteportal.macachor.org/">websiteportal.macachor.org</a><br><a href="mailto:info@macachor.org">info@macachor.org</a></p>
 </section>
 </div>
 <script>
@@ -158,6 +182,8 @@ const sun=new THREE.Mesh(new THREE.SphereGeometry(.28,20,20),new THREE.MeshBasic
 let mesh,edgeLines,faceMeshes=[],isBody=false;
 const shapeFns={
   icosa:()=>new THREE.IcosahedronGeometry(2,0),
+  geo1:()=>new THREE.IcosahedronGeometry(2,1),
+  geo2:()=>new THREE.IcosahedronGeometry(2,2),
   dodeca:()=>new THREE.DodecahedronGeometry(2,0),
   octa:()=>new THREE.OctahedronGeometry(2,0),
   cube:()=>new THREE.BoxGeometry(3,3,3),
@@ -184,9 +210,12 @@ function build(){
     let n=new THREE.Vector3().subVectors(b,a).cross(new THREE.Vector3().subVectors(c,a)).normalize();
     const centroid=a.clone().add(b).add(c).divideScalar(3);
     const area=new THREE.Vector3().subVectors(b,a).cross(new THREE.Vector3().subVectors(c,a)).length()/2;
-    // Canonicalize normal direction so coplanar triangles share a stable grouping key.
-    if(n.x < -eps || (Math.abs(n.x)<=eps && n.y < -eps) || (Math.abs(n.x)<=eps && Math.abs(n.y)<=eps && n.z<0)) n.negate();
+    // Preserve physical orientation: for these centered convex solids, outward
+    // triangle normals point away from the origin. Never canonicalize by sign,
+    // because the sign determines whether a face points toward the Sun.
+    if(n.dot(centroid)<0) n.negate();
     const d=n.dot(centroid);
+    // Signed normal components keep opposite-facing planes distinct.
     const key=[n.x,n.y,n.z,d].map(v=>Math.round(v/eps)).join(':');
     if(!groups.has(key))groups.set(key,{normal:n.clone(),area:0,centroidSum:new THREE.Vector3(),triangles:0});
     const face=groups.get(key);face.area+=area;face.centroidSum.addScaledVector(centroid,area);face.triangles++;
@@ -206,13 +235,34 @@ function build(){
   group.add(edgeLines);
   source.dispose();
 }
+function triangleMeshTopology(geometry){
+  // Euler check for the triangulated closed shell (including geodesic variants).
+  const p=geometry.attributes.position,eps=1e-5,vertexIds=new Map(),edges=new Set();
+  let nextId=0,triangles=0;
+  const idFor=(v)=>{
+    const key=[v.x,v.y,v.z].map(x=>Math.round(x/eps)).join(':');
+    if(!vertexIds.has(key))vertexIds.set(key,nextId++);
+    return vertexIds.get(key);
+  };
+  for(let i=0;i<p.count;i+=3){
+    const ids=[];
+    for(let j=0;j<3;j++)ids.push(idFor(new THREE.Vector3().fromBufferAttribute(p,i+j)));
+    triangles++;
+    for(let j=0;j<3;j++){
+      const a=ids[j],b=ids[(j+1)%3];
+      edges.add(a<b?a+':'+b:b+':'+a);
+    }
+  }
+  return {V:vertexIds.size,E:edges.size,F:triangles,euler:vertexIds.size-edges.size+triangles};
+}
 function calc(){
   const delta=Number(solstice.value)*Math.PI/180,H=Number(hour.value)*Math.PI/180;
   const lat=Number(latitude.value)*Math.PI/180,r=Number(distance.value),scale=Number(faceScale.value);
   const S0=1361;
-  // The polyhedron's seasonal tilt is applied to its displayed geometry and to its face normals.
-  // Local hour angle changes the source direction in world coordinates; it is not applied twice.
-  group.rotation.set(0,0,isBody?0:-delta);
+  // One world frame only: +Y is the model north axis; XZ is the equatorial
+  // plane. Declination sets the Sun's Y component; hour angle rotates its
+  // projection around Y. Do not also tilt the model by declination.
+  group.rotation.set(0,0,0);
   group.updateMatrixWorld(true);
   const sunDir=new THREE.Vector3(Math.cos(delta)*Math.sin(H),Math.sin(delta),Math.cos(delta)*Math.cos(H)).normalize();
   sun.position.copy(sunDir).multiplyScalar(5.5);
@@ -226,9 +276,9 @@ function calc(){
   const irradiance=S0*(1/r)**2*Math.max(0,cosine);
   const modelArea=best?best.area*scale:0;
   const power=irradiance*modelArea;
-  faceName.textContent=best?'Face '+(best.index+1)+' of '+faceMeshes.length:'—';
+  faceName.textContent=best?'Most sun-facing face '+(best.index+1)+' of '+faceMeshes.length:'—';
   dot.textContent=cosine.toFixed(4);
-  irrEl.textContent=irradiance.toFixed(1)+' W/m²';
+  irrEl.textContent=irradiance.toFixed(1)+' W/m² (idealized)';
   powerEl.textContent=power.toFixed(2)+' normalized model units';
   const x=-Math.tan(lat)*Math.tan(delta);
   let hours,condition;
@@ -237,24 +287,30 @@ function calc(){
   else{hours=24*Math.acos(x)/Math.PI;condition='Sunrise and sunset';}
   daylight.textContent=hours.toFixed(2)+' hours';polar.textContent=condition;
   hourText.textContent=hour.value+'°';latText.textContent=latitude.value+'° N';
-  distText.textContent=r.toFixed(3);areaText.textContent=scale.toFixed(2);signalText.textContent=signal.value+'%';
+  distText.textContent=r.toFixed(3);areaText.textContent=scale.toFixed(2);
   const F=faceMeshes.length;
-  // These regular convex solids have V-E+F=2; derive V and E from known family topology.
+  // Platonic-solid counts refer to reconstructed polygonal faces. For geodesic
+  // variants, independently count the triangulated closed shell's vertices,
+  // edges and triangles; do not confuse those triangles with polygonal faces.
   const topo={icosa:[12,30,20],dodeca:[20,30,12],octa:[6,12,8],cube:[8,12,6],tetra:[4,6,4]}[shape.value];
-  topology.textContent='V='+topo[0]+' · E='+topo[1]+' · F='+F+' · V−E+F='+(topo[0]-topo[1]+F);
+  if(topo){
+    const euler=topo[0]-topo[1]+F;
+    topology.textContent='Polygon shell · V='+topo[0]+' · E='+topo[1]+' · F='+F+' · Euler='+euler+(F===topo[2]&&euler===2?' · pass':' · CHECK');
+  }else{
+    const tri=triangleMeshTopology(mesh.geometry);
+    topology.textContent='Triangulated shell · V='+tri.V+' · E='+tri.E+' · F='+tri.F+' · Euler='+tri.euler+(tri.euler===2?' · pass':' · CHECK');
+  }
   status.textContent=(isBody?'Embodied geometric analogy':'Planetary geometric model')+' · '+(delta>0?'June solstice':delta<0?'December solstice':'Equinox')+' · '+shape.selectedOptions[0].text;
 }
 const shape=document.getElementById('shape'),solstice=document.getElementById('solstice'),
 hour=document.getElementById('hour'),latitude=document.getElementById('latitude'),
-distance=document.getElementById('distance'),faceScale=document.getElementById('faceScale'),
-signal=document.getElementById('signal');
+distance=document.getElementById('distance'),faceScale=document.getElementById('faceScale');
 const faceName=document.getElementById('faceName'),dot=document.getElementById('dot'),
 irrEl=document.getElementById('irr'),powerEl=document.getElementById('power'),
 daylight=document.getElementById('daylight'),polar=document.getElementById('polar'),
 hourText=document.getElementById('hourText'),latText=document.getElementById('latText'),
 distText=document.getElementById('distText'),areaText=document.getElementById('areaText'),
-signalText=document.getElementById('signalText'),status=document.getElementById('status'),
-topology=document.getElementById('topology');
+status=document.getElementById('status'),topology=document.getElementById('topology');
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));
 shape.addEventListener('change',()=>{build();calc()});
 document.getElementById('planetBtn').onclick=()=>{isBody=false;planetBtn.classList.add('active');bodyBtn.classList.remove('active');calc()};
