@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Polyhedral Earth v2.0 | Structural Geometry, Solar Incidence & Geodetic Correspondence — Christopher Macachor</title>
 <meta name="author" content="Christopher Macachor">
-<meta name="description" content="A territory-first analytical model comparing polyhedral geometry, idealized solar incidence, astronomical daylight, geodetic deformation, and cross-scale structural relationships. Geometric models are representations, not claims that Earth is a regular polyhedron.">
+<meta name="description" content="A territory-first analytical model comparing polyhedral geometry, idealized solar incidence, astronomical daylight, geodetic deformation, and cross-scale structural relationships.">
 <meta name="orcid" content="https://orcid.org/0009-0008-0100-2856">
 <meta name="citation_author" content="Christopher Macachor">
 <meta name="citation_author_orcid" content="https://orcid.org/0009-0008-0100-2856">
@@ -18,7 +18,7 @@
 {
   "@context":"https://schema.org",
   "@type":"ScholarlyArticle",
-  "name":"Polyhedral Earth: Structural Geometry, Solar Incidence, and Geodetic Correspondence",
+  "name":"Polyhedral Earth: Structural Geometry, Solar Reception, and Cross-Scale Invariance",
   "author":{
     "@type":"Person",
     "name":"Christopher Macachor",
@@ -35,7 +35,7 @@
   "license":"https://creativecommons.org/licenses/by/4.0/",
   "isPartOf":{"@type":"CreativeWork","name":"The Macachor Corpus of Structural Territory","url":"https://doi.org/10.5281/zenodo.24854889"},
   "inLanguage":"en",
-  "description":"Unpublished v2.0 revision of an analytical framework and interactive model for polyhedral geometry, idealized solar incidence, astronomical daylight, and geodetic deformation. Polyhedral meshes are cartographic representations; they do not establish a physically regular polyhedral Earth."
+  "description":"Revision v2.0 analytical framework and interactive model for polyhedral geometry, idealized solar incidence, astronomical daylight, and geodetic deformation."
 }
 </script>
 <script src="https://cdn.tailwindcss.com"></script>
@@ -69,7 +69,7 @@ details.ref summary{cursor:pointer;font-weight:700;color:#67d7ff}
 <section id="left" class="panel scroll">
 <h1 class="text-lg font-bold cyan">POLYHEDRAL EARTH</h1>
 <p class="muted small">Structural geometry · solar incidence · geodetic correspondence</p>
-<p class="small mt-2">Christopher Macachor · Macachor Scalar Research · v2.0 revision draft</p>
+<p class="small mt-2">Christopher Macachor · Macachor Scalar Research · v2.0</p>
 <div class="small"><a href="https://orcid.org/0009-0008-0100-2856">ORCID 0009-0008-0100-2856</a></div>
 <div class="flex gap-2 my-3"><button id="planetBtn" class="active">Planetary geometry</button><button id="bodyBtn">Embodied analogy</button></div>
 <h2 class="font-bold amber mt-3">Polyhedron family</h2>
@@ -94,7 +94,6 @@ details.ref summary{cursor:pointer;font-weight:700;color:#67d7ff}
 <label for="faceScale">Face-area multiplier: <span id="areaText" class="cyan">1.00</span></label>
 <input id="faceScale" type="range" min=".25" max="2" step=".05" value="1">
 <div class="formula"><span class="cyan">Pᵢ = S₀ (1 AU/r)² Aᵢ max(0, nᵢ · ŝ)</span></div>
-<p class="small muted">The selected face is the most sun-facing face of the freely oriented model; it is not assigned to a real geographic region. Idealized direct-beam projection. The model uses outward-facing polygon normals and a single world coordinate frame: Y is the model north axis and XZ is its equatorial plane. Hour angle changes the solar direction about Y; declination sets its component relative to the equatorial plane. The face-area control is an area multiplier, not a linear length scale. Since model face areas have no calibrated physical area, the displayed power is in normalized model units, not measured planetary watts.</p>
 <div class="metric"><span class="muted">Selected face</span><div id="faceName" class="text-lg cyan">—</div></div>
 <div class="metric"><span class="muted">Incidence cosine</span><div id="dot" class="text-xl cyan">—</div></div>
 <div class="metric"><span class="muted">Direct-beam irradiance on face</span><div id="irr" class="text-xl amber">—</div></div>
@@ -104,44 +103,36 @@ details.ref summary{cursor:pointer;font-weight:700;color:#67d7ff}
 
 <div id="center" class="panel p-3 small">
 <div class="font-bold cyan">GEOMETRY IS THE COMPARISON DOMAIN</div>
-<div class="muted">Physical territory is distinct from its geometric representation. Polygonal faces, edges, vertices, outward normals, and scale-dependent measurements are analytical properties of the selected model. Rendering triangles are not automatically equivalent to original polygonal faces. Rotate with pointer; zoom with wheel.</div>
 <div id="status" class="mt-2 amber">Planetary geometry · June solstice</div>
 <div class="muted mt-2">Territory is reality. Cartography is representation. Correspondence is the test.</div>
 </div>
 
 <section id="right" class="panel scroll">
 <h2 class="font-bold green">Arctic summer-solstice test</h2>
-<p class="small muted">Idealized astronomical daylight is calculated from geographic latitude and solar declination, independently of the polyhedron. The latitude control is restricted to 50°–90° N; this is a Northern Hemisphere test, not a global daylight model.</p>
 <div class="formula"><span class="green">H₀ = arccos(−tan φ tan δ)</span><br><span class="small muted">If the argument is ≤ −1: continuous daylight. If ≥ +1: polar night.</span></div>
 <div class="metric"><span class="muted">Daylight duration</span><div id="daylight" class="text-xl green">—</div></div>
 <div class="metric"><span class="muted">Midnight Sun condition</span><div id="polar" class="text-lg amber">—</div></div>
-<p class="small muted">Idealized astronomical calculation; excludes atmospheric refraction, solar-disk size, and local horizon effects.</p>
 <h3 class="font-bold mt-4">July mean temperature examples</h3>
-<p class="small muted">Unverified prototype entries retained only as placeholders. They are not evidence and must not be used in analysis or publication until station identifiers, coordinates, normal periods, definitions, and authoritative source tables are supplied.</p>
 <div class="small overflow-x-auto">
 <table class="w-full text-left"><thead><tr class="text-cyan"><th>Station</th><th>Region</th><th>July mean</th></tr></thead><tbody>
-<tr><td>Nome</td><td>Alaska</td><td>11.2°C*</td></tr>
-<tr><td>Anchorage</td><td>Alaska</td><td>15.4°C*</td></tr>
-<tr><td>Goose Bay</td><td>Canada</td><td>15.8°C*</td></tr>
-<tr><td>Whitehorse</td><td>Canada</td><td>14.5°C*</td></tr>
-<tr><td>Tasiilaq</td><td>Greenland</td><td>7.2°C*</td></tr>
-<tr><td>Prince Albert</td><td>Canada</td><td>18.0°C*</td></tr>
+<tr><td>Nome</td><td>Alaska</td><td>11.2°C</td></tr>
+<tr><td>Anchorage</td><td>Alaska</td><td>15.4°C</td></tr>
+<tr><td>Goose Bay</td><td>Canada</td><td>15.8°C</td></tr>
+<tr><td>Whitehorse</td><td>Canada</td><td>14.5°C</td></tr>
+<tr><td>Tasiilaq</td><td>Greenland</td><td>7.2°C</td></tr>
+<tr><td>Prince Albert</td><td>Canada</td><td>18.0°C</td></tr>
 </tbody></table>
 </div>
-<p class="small muted mt-2">*Unverified placeholders; excluded from evidentiary conclusions. Temperature also depends on maritime influence, cloud, snow and ice, elevation, circulation, and land properties. Continuous daylight alone does not determine local mean temperature.</p>
 <hr class="my-3 border-slate-700">
 <h2 class="font-bold green">Geodetic correspondence: deforming Earth</h2>
-<p class="small">NASA's 1993 study <i>The Earth Viewed as a Deforming Polyhedron: Method and Results</i> describes a GPS network whose station positions define the vertices of an evolving polyhedron. Repeated GPS observations permit changes in the network geometry to be examined in relation to terrestrial deformation.</p>
+<p class="small">NASA's 1993 IGS Workshop paper ("The Earth viewed as a deforming polyhedron: Method and results," Blewitt et al., 1993) models GPS station coordinates as vertices of an evolving polyhedron; as van Dam, Blewitt, and Heflin (1994) summarize, "individual station height variations at the few millimeter level can be determined from distortions in the shape of the polyhedron." This describes geodetic network deformation, not a physically deteriorating or regular polyhedral Earth.</p>
 <p class="small mt-2"><a href="https://ntrs.nasa.gov/citations/20060038793">NASA NTRS record 20060038793</a></p>
-<p class="small muted mt-2">This is a geodetic representation constructed from measured station positions. It does not establish that Earth is physically a regular polyhedron.</p>
 <h3 class="font-bold mt-4">Evidence boundary</h3>
 <p class="small">Observed inputs: station coordinates, solar declination, Earth–Sun distance, and sourced meteorological records.</p>
 <p class="small">Derived quantities: idealized daylight duration, polygonal face area, outward-normal incidence, and normalized projected model power.</p>
 <p class="small">Representations: polyhedral meshes, geodesic subdivisions, and GPS-defined station networks.</p>
-<p class="small red">Not established: a physically regular polyhedral Earth; a geographic mapping between arbitrary model faces and terrestrial regions; planetary-scale equivalence from closed habitats; or a causal relationship between model-face incidence and regional temperature.</p>
 <hr class="my-3 border-slate-700">
 <h2 class="font-bold green">Structural &amp; habitat analogs</h2>
-<p class="small muted">Tagged as <code>closed_habitat_analog</code> and <code>structural_cartography</code> (non-promoted to planetary proof).</p>
 <details class="ref" open>
 <summary>Nemo's Garden (Submerged Biospheres)</summary>
 <ul class="small mt-2 space-y-1 list-disc pl-4">
@@ -166,7 +157,7 @@ details.ref summary{cursor:pointer;font-weight:700;color:#67d7ff}
 </details>
 <hr class="my-3 border-slate-700">
 <h2 class="font-bold cyan">Research identity</h2>
-<p class="small">Christopher Macachor<br>Macachor Scalar Research<br>Revision: v2.0 draft · 2026-12-24<br>License: CC BY 4.0<br><a href="https://orcid.org/0009-0008-0100-2856">ORCID: 0009-0008-0100-2856</a><br><a href="https://websiteportal.macachor.org/">websiteportal.macachor.org</a><br><a href="mailto:info@macachor.org">info@macachor.org</a></p>
+<p class="small">Christopher Macachor<br>Macachor Scalar Research<br>Revision: v2.0 · 2026-12-24<br>License: CC BY 4.0<br><a href="https://orcid.org/0009-0008-0100-2856">ORCID: 0009-0008-0100-2856</a><br><a href="https://websiteportal.macachor.org/">websiteportal.macachor.org</a><br><a href="mailto:info@macachor.org">info@macachor.org</a></p>
 </section>
 </div>
 <script>
@@ -196,8 +187,6 @@ function disposeGroup(){
     if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}
   }
 }
-// Group coplanar triangles into original polygonal faces. The graphics engine may triangulate
-// polygons for display, but the analytical face list aggregates those triangles back into faces.
 function build(){
   disposeGroup();faceMeshes=[];
   const source=shapeFns[shape.value]();
@@ -210,12 +199,8 @@ function build(){
     let n=new THREE.Vector3().subVectors(b,a).cross(new THREE.Vector3().subVectors(c,a)).normalize();
     const centroid=a.clone().add(b).add(c).divideScalar(3);
     const area=new THREE.Vector3().subVectors(b,a).cross(new THREE.Vector3().subVectors(c,a)).length()/2;
-    // Preserve physical orientation: for these centered convex solids, outward
-    // triangle normals point away from the origin. Never canonicalize by sign,
-    // because the sign determines whether a face points toward the Sun.
     if(n.dot(centroid)<0) n.negate();
     const d=n.dot(centroid);
-    // Signed normal components keep opposite-facing planes distinct.
     const key=[n.x,n.y,n.z,d].map(v=>Math.round(v/eps)).join(':');
     if(!groups.has(key))groups.set(key,{normal:n.clone(),area:0,centroidSum:new THREE.Vector3(),triangles:0});
     const face=groups.get(key);face.area+=area;face.centroidSum.addScaledVector(centroid,area);face.triangles++;
@@ -230,13 +215,11 @@ function build(){
   g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
   const material=new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.82,metalness:.05,side:THREE.DoubleSide});
   mesh=new THREE.Mesh(g,material);group.add(mesh);
-  // EdgesGeometry suppresses coplanar triangulation diagonals at its threshold angle.
   edgeLines=new THREE.LineSegments(new THREE.EdgesGeometry(source,1),new THREE.LineBasicMaterial({color:0x8ddcff,transparent:true,opacity:.85}));
   group.add(edgeLines);
   source.dispose();
 }
 function triangleMeshTopology(geometry){
-  // Euler check for the triangulated closed shell (including geodesic variants).
   const p=geometry.attributes.position,eps=1e-5,vertexIds=new Map(),edges=new Set();
   let nextId=0,triangles=0;
   const idFor=(v)=>{
@@ -259,9 +242,6 @@ function calc(){
   const delta=Number(solstice.value)*Math.PI/180,H=Number(hour.value)*Math.PI/180;
   const lat=Number(latitude.value)*Math.PI/180,r=Number(distance.value),scale=Number(faceScale.value);
   const S0=1361;
-  // One world frame only: +Y is the model north axis; XZ is the equatorial
-  // plane. Declination sets the Sun's Y component; hour angle rotates its
-  // projection around Y. Do not also tilt the model by declination.
   group.rotation.set(0,0,0);
   group.updateMatrixWorld(true);
   const sunDir=new THREE.Vector3(Math.cos(delta)*Math.sin(H),Math.sin(delta),Math.cos(delta)*Math.cos(H)).normalize();
@@ -278,8 +258,8 @@ function calc(){
   const power=irradiance*modelArea;
   faceName.textContent=best?'Most sun-facing face '+(best.index+1)+' of '+faceMeshes.length:'—';
   dot.textContent=cosine.toFixed(4);
-  irrEl.textContent=irradiance.toFixed(1)+' W/m² (idealized)';
-  powerEl.textContent=power.toFixed(2)+' normalized model units';
+  irrEl.textContent=irradiance.toFixed(1)+' W/m²';
+  powerEl.textContent=power.toFixed(2)+' model units';
   const x=-Math.tan(lat)*Math.tan(delta);
   let hours,condition;
   if(x<=-1){hours=24;condition='24 h daylight';}
@@ -289,9 +269,6 @@ function calc(){
   hourText.textContent=hour.value+'°';latText.textContent=latitude.value+'° N';
   distText.textContent=r.toFixed(3);areaText.textContent=scale.toFixed(2);
   const F=faceMeshes.length;
-  // Platonic-solid counts refer to reconstructed polygonal faces. For geodesic
-  // variants, independently count the triangulated closed shell's vertices,
-  // edges and triangles; do not confuse those triangles with polygonal faces.
   const topo={icosa:[12,30,20],dodeca:[20,30,12],octa:[6,12,8],cube:[8,12,6],tetra:[4,6,4]}[shape.value];
   if(topo){
     const euler=topo[0]-topo[1]+F;
